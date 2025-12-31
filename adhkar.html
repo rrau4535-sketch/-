@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأذكار - الفهرس الرئيسي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --------------------------- */
+/* تعريف الألوان المتغيرة (Variables) */
+/* --------------------------- */
+/* الوضع الفاتح (الافتراضي) */
+[data-theme="light"] {
+    --bg-color: #F8F9FA; /* خلفية الصفحة */
+    --text-color: #333; /* لون النصوص الأساسية */
+    --header-bg: #008080; /* لون شريط العنوان الرئيسي */
+    --card-bg: white; /* لون خلفية بطاقات الأقسام/المربعات */
+    --card-border: #E0E0E0;
+    --toggle-bg: #4682B4; /* لون زر التبديل */
+    --toggle-text: white;
+    /* أضف أي ألوان أخرى تستخدمها في صفحاتك (مثل لون الروابط، لون الخطوط المميزة) */
+}
+
+/* الوضع الداكن (Dark Mode) */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #E0E0E0;
+    --header-bg: #222;
+    --card-bg: #1E1E1E;
+    --card-border: #333;
+    --toggle-bg: #FFC107;
+    --toggle-text: #333;
+    /* قم بتغيير الألوان الداكنة هنا لتتناسب مع الوضع الليلي */
+}
+
+/* تطبيق الألوان على جسم الصفحة (Body) */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s, color 0.4s;
+}
+
+/* تنسيق زر الوضع الداكن (مهم لـ index.html فقط) */
+#theme-toggle {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-size: 1.2em;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+        /* التنسيقات العامة المماثلة لـ index.html */
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #F8F9FA;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        /* شريط العنوان (Header) - لون خاص بالأذكار */
+        header {
+            background-color: #006400; /* لون أخضر داكن (رمز الأذكار) */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        /* قسم المحتوى الرئيسي (Main) */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        /* قائمة الأقسام (List) */
+        .adhkar-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        
+        /* تنسيق عنصر القائمة (List Item) */
+        .adhkar-list li {
+            background-color: white;
+            border-bottom: 2px solid #E0E0E0;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        .adhkar-list li:hover {
+            background-color: #E6F7E6; /* تظليل خفيف عند المرور بالفأرة */
+        }
+
+        /* تنسيق الرابط */
+        .adhkar-list a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: #333;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        /* رابط العودة */
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #006400;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>فهرس أقسام الأذكار الـ 13</h1>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-link">⬅️ العودة إلى الواجهة الرئيسية</a>
+
+        <ul class="adhkar-list">
+            <li><a href="adhkar/adhkar_1.html">القسم 1: أذكار المساء 🌙</a></li>
+            <li><a href="adhkar/adhkar_2.html">القسم 2: أذكار الصباح  ☀️ </a></li>
+            <li><a href="adhkar/adhkar_3.html">القسم 3: أذكار ما بعد الصلاة 🤲</a></li>
+            <li><a href="adhkar/adhkar_4.html">القسم 4: أذكار النوم 😴</a></li>
+            <li><a href="adhkar/adhkar_5.html">القسم 5: أذكار الاستيقاظ من النوم</a></li>
+            <li><a href="adhkar/adhkar_6.html">القسم 6: أذكار دخول الخلاء</a></li>
+            <li><a href="adhkar/adhkar_7.html">القسم 7: أذكار الخروج من الخلاء</a></li>
+            <li><a href="adhkar/adhkar_8.html">القسم 8: أذكار المنزل ودخوله وخروجه</a></li>
+            <li><a href="adhkar/adhkar_9.html">القسم 9: أذكار الركوب والمواصلات</a></li>
+            <li><a href="adhkar/adhkar_10.html">القسم 10: أذكار السفر</a></li>
+            <li><a href="adhkar/adhkar_11.html">القسم 11: أذكار السوق والبيع والشراء</a></li>
+            <li><a href="adhkar/adhkar_12.html">القسم 12: أذكار الطعام والشراب</a></li>
+            <li><a href="adhkar/adhkar_13.html">القسم 13: أذكار متفرقة وشاملة</a></li>
+        </ul>
+    </div>
+    
+</body>
+</html>

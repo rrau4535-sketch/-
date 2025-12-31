@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإسلام - دليلك الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+ 
+
+        /* التنسيقات الأساسية */
+        body {
+            font-family: 'Amiri', serif; /* استخدام خط عربي جميل */
+            background-color: #F8F9FA; /* خلفية بيضاء ناعمة */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            direction: rtl; /* ضمان الاتجاه من اليمين لليسار */
+        }
+        
+        /* شريط العنوان (Header) */
+        header {
+            background-color: #008080; /* لون فيروزي هادئ */
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        /* قسم المحتوى الرئيسي (Main) */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        /* قائمة الأقسام (Navigation Grid) */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* تصميم شبكي مرن */
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        /* تنسيق بطاقة القسم (Section Card) */
+        .section-card {
+            background-color: white;
+            border: 1px solid #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px); /* رفع البطاقة عند المرور بالفأرة */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-card a {
+            display: block;
+            padding: 25px;
+            text-decoration: none;
+            color: #333;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        
+        /* ألوان أيقونات البطاقات */
+        .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .quran-icon { color: #8B4513; } /* لون بني للقرآن */
+        .adhkar-icon { color: #006400; } /* لون أخضر للأذكار */
+        .ad3iya-icon { color: #4682B4; } /* لون أزرق للدعاء */
+        body {
+    font-family: 'Amiri', serif;
+    background-color: #F8F9FA;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    direction: rtl;
+
+    /* 1. تحديد صورة الخلفية */
+    background-image: url(1.img.jpg); 
+    
+    /* 2. لتثبيت الخلفية ومنعها من التمرير مع المحتوى */
+    background-attachment: fixed;
+    
+    /* 3. لتغطية الخلفية كامل مساحة الشاشة دون تكرار */
+    background-size: cover; 
+    
+    /* 4. وضع الخلفية في منتصف الشاشة */
+    background-position: center;
+}
+
+/* ------------------------------------------- */
+/* جعل الكلام يظهر بوضوح فوق الخلفية */
+/* ------------------------------------------- */
+
+/* لضمان وضوح النص، سنقوم بجعل خلفية الأقسام بيضاء نصف شفافة */
+
+/* 1. تنسيق الهيدر (شريط العنوان) ليظهر واضحاً */
+header {
+    background-color: rgba(0, 128, 128, 0.85); /* لون الهيدر الأصلي + شفافية */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. تنسيق حاوية المحتوى لجعلها واضحة */
+.container {
+    /* جعل الخلفية بيضاء نصف شفافة للمحتوى الرئيسي */
+    background-color: rgba(255, 255, 255, 0.9); 
+    border-radius: 10px;
+    padding: 20px;
+    /* إضافة ظل خفيف لتمييزها عن الخلفية */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); 
+}
+
+/* 3. تنسيق بطاقات الأقسام (في المستوى 1 و 2) */
+.section-card, .surah-card, .info-box, .content-text {
+    /* التأكد من أن خلفية البطاقات والأقسام واضحة تمامًا */
+    background-color: white; 
+    /* أو يمكن استخدام خلفية بيضاء مع شفافية خفيفة */
+    /* background-color: rgba(255, 255, 255, 0.95); */ 
+}
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+      
+        <h1>📖طريقك الي  "الإسلام"</h1>
+        <p>دليلك المتكامل للأذكار، الأدعية، و القرآن الكريم</p>
+    </header>
+
+    <div class="container">
+        <h2>اختر القسم الرئيسي (المستوى الأول)</h2>
+
+        <div class="sections-grid">
+
+            <div class="section-card">
+                <a href="quran.html">
+                    <div class="icon quran-icon">🕋</div>
+                    القسم الأول: القرآن الكريم
+                </a>
+            </div>
+
+            <div class="section-card">
+                <a href="adhkar.html">
+                    <div class="icon adhkar-icon">🤲</div>
+                    القسم الثاني: الأذكار
+                </a>
+            </div>
+            
+            <div class="section-card">
+                <a href="ad3iya.html">
+                    <div class="icon ad3iya-icon">🙏</div>
+                    القسم الثالث: الأدعية
+                </a>
+            </div>
+
+<div class="section-card">
+                <a href="ad3iya.html">
+                    
+                    القسم الرابع: فريق العمل
+                </a>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>

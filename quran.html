@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فهرس سور القرآن الكريم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --------------------------- */
+        /* 1. التنسيقات العامة (بألوان ثابتة) */
+        /* --------------------------- */
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #F8F9FA;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        /* شريط العنوان (Header) */
+        header {
+            background-color: #008080;
+            color: white;
+            padding: 30px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            text-align: center;
+        }
+        .container {
+            max-width: 1100px; /* عرض أوسع لاستيعاب المزيد من البطاقات */
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* --------------------------- */
+        /* 2. تنسيق زر الرجوع الجمالي */
+        /* --------------------------- */
+        .back-button {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            text-decoration: none;
+            background-color: #006400; /* لون أخضر ثابت */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .back-button:hover {
+            background-color: #004d00;
+        }
+
+        /* --------------------------- */
+        /* 3. تنسيق الشبكة (Grid) للـ 114 سورة */
+        /* --------------------------- */
+        .quran-grid {
+            display: grid;
+            /* عرض الأقسام على شكل شبكة، مع 6-7 أعمدة في الشاشات الكبيرة */
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); 
+            gap: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        /* تنسيق بطاقة السورة (المربع الصغير) */
+        .surah-card {
+            background-color: white;
+            border: 1px solid #D2B48C; /* لون بني فاتح ليتناسب مع القرآن */
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .surah-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .surah-card a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: #8B4513; /* لون نص بني داكن */
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .surah-card span {
+            display: block;
+            font-size: 0.9em;
+            font-weight: normal;
+            color: #555;
+            margin-top: 5px;
+        }
+        /* ------------------------------------------- */
+/* إضافة الخلفية وتنسيقها في وسم Body */
+/* ------------------------------------------- */
+body {
+    font-family: 'Amiri', serif;
+    background-color: #F8F9FA;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    direction: rtl;
+
+    /* 1. تحديد صورة الخلفية */
+    background-image: url(1.img.jpg); 
+    
+    /* 2. لتثبيت الخلفية ومنعها من التمرير مع المحتوى */
+    background-attachment: fixed;
+    
+    /* 3. لتغطية الخلفية كامل مساحة الشاشة دون تكرار */
+    background-size: cover; 
+    
+    /* 4. وضع الخلفية في منتصف الشاشة */
+    background-position: center;
+}
+
+/* ------------------------------------------- */
+/* جعل الكلام يظهر بوضوح فوق الخلفية */
+/* ------------------------------------------- */
+
+/* لضمان وضوح النص، سنقوم بجعل خلفية الأقسام بيضاء نصف شفافة */
+
+/* 1. تنسيق الهيدر (شريط العنوان) ليظهر واضحاً */
+header {
+    background-color: rgba(0, 128, 128, 0.85); /* لون الهيدر الأصلي + شفافية */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. تنسيق حاوية المحتوى لجعلها واضحة */
+.container {
+    /* جعل الخلفية بيضاء نصف شفافة للمحتوى الرئيسي */
+    background-color: rgba(255, 255, 255, 0.9); 
+    border-radius: 10px;
+    padding: 20px;
+    /* إضافة ظل خفيف لتمييزها عن الخلفية */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); 
+}
+
+/* 3. تنسيق بطاقات الأقسام (في المستوى 1 و 2) */
+.section-card, .surah-card, .info-box, .content-text {
+    /* التأكد من أن خلفية البطاقات والأقسام واضحة تمامًا */
+    background-color: white; 
+    /* أو يمكن استخدام خلفية بيضاء مع شفافية خفيفة */
+    /* background-color: rgba(255, 255, 255, 0.95); */ 
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="back-button">⬅️ العودة للرئيسية</a>
+        
+        <h1>🕋 فهرس سور القرآن الكريم (114 سورة)</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="quran-grid">
+            
+            <div class="surah-card">
+                <a href="quran/quran_1.html">
+                    سورة الفاتحة1
+                </a>
+            </div>
+
+            <div class="surah-card">
+                <a href="quran/quran_2.html">
+                    سورة البقرة2
+                </a>
+            </div>
+
+            <div class="surah-card">
+                <a href="quran/quran_3.html">
+                    سورة آل عمران3
+                </a>
+            </div>
+            
+            <div class="surah-card">
+                <a href="quran/quran_4.html">
+                    سورة النساء4
+                </a>
+            </div>
+            
+            <div class="surah-card">
+                <a href="quran/quran_5.html">
+                    سورة المائده 5
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_6.html">
+                    سورة الانعام 6
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_7.html">
+                    سورة الاعراف 7
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_8.html">
+                    سورة الانفال 8
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_9.html">
+                    سورة التوبه 9
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_10.html">
+                    سورة يونس 10
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_11.html">
+                    سورة هود 11
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_12.html">
+                    سورة يوسف 12
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_13.html">
+                    سورة الرعد 13 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_14.html">
+                    سورة إبراهيم 14
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_15.html">
+                    سورة الحجر15  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_16.html">
+                    سورة النحل 16
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_17.html">
+                    سورة الاسراء 17
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_18.html">
+                    سورة الكهف 18
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_19.html">
+                    سورة مريم 19
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_20.html">
+                   20 سورة طه 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_21.html">
+                  21  سورة الأنبياء  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_22.html">
+                  22  سورة الحج 
+                
+                </a> 
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_23.html">
+                  23  سورة  المؤمنون 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_24.html">
+                  24  سورة النور 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_25.html">
+                  25  سورة الفرقان 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_26.html">
+                  26  سورة الشعراء   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_27.html">
+                  27  سورة النمل 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_28.html">
+                  28  سورة القصص 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_29.html">
+                   29 سورة العنكبوت 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_30.html ">
+                  30  سورة الروم 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_31.html">
+                  31 سورة لقمان 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_32.html">
+                32 سورة السجدة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_33.html">
+                  33 سورة الأحزاب 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_34.html">
+                   34 سورة سبأ 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_35.html">
+                   35 سورة فاطر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_36.html">
+                  36  سورة يس 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_37.html">
+                  37  سورة الصافات 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_38.html">
+                  38  سورة ص 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_39.html">
+                   39 سورة الزمر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_40.html">
+                   40 سورة غافر  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_41.html">
+                  41  سورة  فصلت 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_42.html">
+                   42  سورة الشورى 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_43.html">
+                  43  سورة الزخرف 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_44.html">
+                  44  سورة الدخان 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_45.html">
+                  45  سورة الجاثية 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_46.html">
+                   46 سورة الأحقاف 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_47.html">
+                  47 سورة محمد 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_48.html">
+                 48   سورة الفتح 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_49.html">
+                  49  سورة الحجرات  
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_50.html">
+                   50 سورة ق 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_51.html">
+                 51   سورة الذاريات 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_52.html">
+                  52  سورةالطور  
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_53.html">
+                  53  سورة النجم 
+                  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_54.html">
+                   54 سورة القمر 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_55.html">
+                  55  سورة الرحمن 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_56.html">
+                   56 سورة الواقعة 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_57.html">
+                        57سورةالحديد
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_58.html">
+                    58 سورة المجادلة
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_59.html">
+                    59 سورة الحشر
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_60.html">
+                    60 سورة الممتحنة 
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_61.html">
+                   61 سورة الصف  
+                 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_62.html">
+                   62 سورة الجمعة 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_63.html">
+                  63  سورة المنافقون 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_64.html">
+                  64  سورة التغابن 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_65.html">
+                65   سورة الطلاق  
+                </a> 
+            </div>
+            <div class="surah-card">
+
+                <a href="quran/quran_66.html">
+                   66 سورة  التحريم 
+
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_67.html">
+                  67  سورة الملك 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_68.html">
+                  68  سورة القلم  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_69.html">
+                  69  سورة  الحاقة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_70.html">
+                   70 سورة المعارج  
+            
+                </a>
+            </div>
+           <div class="surah-card">
+                <a href="quran/quran_71.html">
+                  71  سورة نوح  
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_72.html">
+                  72  سورة الجن 
+                   
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_73.html">
+                  73  سورة المزمل  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_74.html">
+                  74  سورة المدثر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_75.html">
+                  75  سورة القيامة 
+                </a>
+            </div>
+           
+            <div class="surah-card">
+                <a href="quran/quran_76.html">
+                 76   سورة الإنسان 
+                </a>
+            </div>
+             <div class="surah-card">
+                <a href="quran/quran_77.html">
+                 77   سورة المرسلات  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_78.html">
+                 78   سورة النبأ 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_79.html">
+                  79  سورة النازعات 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_80.html">
+                   80 سورة عبس 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_81.html">
+                   81 سورة التكوير 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_82.html">
+                  82  سورة الانفطار 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_83.html">
+                  83  سورة المطففين 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_84.html">
+                  84  سورة الانشقاق 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_85.html">
+                   85 سورة البروج 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_86.html">
+                  86  سورة الطارق  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_87.html">
+                   87 سورة الأعلى 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_88.html">
+                  88  سورة الغاشية 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_89.html">
+                   89 سورة الفجر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_90.html">
+                   90 سورة  البلد 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_91.html">
+                  91  سورة الشمس 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_92.html">
+                 92   سورة الليل  
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_93.html">
+                   93 سورة الضحى 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_94.html">
+                   94 سورة الشرح 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_95.html">
+                  95 سورة التين 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_96.html">
+                 96   سورة العلق 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_97.html">
+                  97  سورة القدر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_98.html">
+                  98  سورة البينة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_99.html">
+                  99  سورة الزلزلة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_100.html">
+                 100   سورة العاديات 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_101.html">
+                  101  سورة- القارعة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_102.html">
+                  102  سورة- التكاثر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_103.html">
+                 103  سورة- العصر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_104.html">
+                   104 سورة- الهمزة 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_105.html">
+                    105 سورة- الفيل
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_106.html">
+                  106  سورة- قريش 
+              </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_107.html">
+                   107 سورة- الماعون 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_108.html">
+                   108 سورة- الكوثر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_109.html">
+                    سورة- الكافرون109 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_110.html">
+                    110 سورة- النصر 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_111.html">
+                    111سورة- المسد 
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_112.html">
+                    112- الإخلاص
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_113.html">
+                   	113- الفلق
+                    
+                </a>
+            </div>
+            <div class="surah-card">
+                <a href="quran/quran_114.html">
+                    114- الناس
+                </a>
+            </div>
+           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+        </div>
+    </div>
+    
+</body>
+</html>
